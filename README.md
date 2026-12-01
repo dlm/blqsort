@@ -25,7 +25,7 @@ best speed on structs, generate a sorter specialized for your type and keys.
 Add the generator to your module as a tool (Go 1.24 or later):
 
 ```bash
-go get -tool github.com/dlm/blqsort/cmd/blqsortgen@v0.1.1
+go get -tool github.com/dlm/blqsort/cmd/blqsortgen@v0.1.2
 ```
 
 Then

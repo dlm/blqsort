@@ -76,7 +76,7 @@ func BenchmarkGenerated(b *testing.B) {
 		{"generated", sortPersonByAgeDescLastFirst},
 	} {
 		b.Run(c.name, func(b *testing.B) {
-			for b.Loop() {
+			for range b.N {
 				b.StopTimer()
 				copy(data, p)
 				b.StartTimer()

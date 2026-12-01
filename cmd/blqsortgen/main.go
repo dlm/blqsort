@@ -10,7 +10,7 @@
 // Add it to your module as a tool, so go run can find it (Go 1.24 or
 // later):
 //
-//	go get -tool github.com/dlm/blqsort/cmd/blqsortgen@v0.1.1
+//	go get -tool github.com/dlm/blqsort/cmd/blqsortgen@v0.1.2
 //
 // Usage, typically from a go:generate directive:
 //

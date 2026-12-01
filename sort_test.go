@@ -230,7 +230,7 @@ func BenchmarkSort(b *testing.B) {
 		sort func([]int64)
 	}{{"slices.Sort", slices.Sort[[]int64]}, {"blqsort.Sort", Sort[int64]}} {
 		b.Run(c.name, func(b *testing.B) {
-			for b.Loop() {
+			for range b.N {
 				b.StopTimer()
 				copy(data, master)
 				b.StartTimer()
