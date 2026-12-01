@@ -1,12 +1,11 @@
 // Command blqsortgen generates a blqsort (branchless quicksort) specialized
 // for one element type and sort key, as a self-contained Go file in your
 // package. Specialized code inlines the comparison, which is what makes
-// branchless sorting pay off for structs. Measured against slices.SortFunc
-// with cmp.Compare on 1M random records: about 3.2x faster on 8-byte records
-// with an integer key and 2.1x on 64-byte records (Intel), 4.4x and 1.7x
-// (Apple M1). The gain shrinks as records grow, because blqsort moves
-// elements more than pdqsort does; from about 32 bytes up, a pdqsort
-// specialized the same way is faster.
+// branchless sorting pay off for structs. On 1M random records it was about
+// 1.7-4.4x faster than slices.SortFunc with cmp.Compare, measured at v0.1.1
+// (results in github.com/dlm/blqsort-experiments). The gain shrinks as
+// records grow, because blqsort moves elements more than pdqsort does; from
+// about 32 bytes up, a pdqsort specialized the same way is faster.
 //
 // Add it to your module as a tool, so go run can find it (Go 1.24 or
 // later):
